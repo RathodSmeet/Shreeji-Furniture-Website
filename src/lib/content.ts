@@ -1,4 +1,4 @@
-/** Home page text and photos. This moves to the Sanity admin panel in a later step. */
+/** Built-in home page content. Rooms and services show until the admin panel has its own. */
 
 export const slides = [
   { name: "Living room", image: "/images/hero/living-room.jpg", alt: "Sofa set with a wooden wall panel" },
@@ -40,5 +40,3 @@ export const steps = [
 
 export type Review = { name: string; town?: string; rating: number; text: string };
 
-/** Only real, approved client reviews go here. The cards stay hidden while this is empty. */
-export const reviews: Review[] = [];

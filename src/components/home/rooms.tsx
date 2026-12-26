@@ -1,9 +1,9 @@
 import Image from "next/image";
 
-import { rooms } from "@/lib/content";
 import { whatsappLink } from "@/lib/site";
+import type { Room } from "@/sanity/content";
 
-export function Rooms() {
+export function Rooms({ rooms }: { rooms: Room[] }) {
   return (
     <section id="rooms" className="flex flex-col gap-9 px-5 py-14 md:px-[clamp(20px,5vw,72px)] md:py-26">
       <div className="flex flex-wrap items-end justify-between gap-4">

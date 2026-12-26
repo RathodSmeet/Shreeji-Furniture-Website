@@ -4,10 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-import { services } from "@/lib/content";
+import type { Service } from "@/sanity/content";
 
-export function Services() {
-  const [active, setActive] = useState(0);
+export function Services({ services }: { services: Service[] }) {
+  const [chosen, setActive] = useState(0);
+  // The list can get shorter when content is refreshed.
+  const active = chosen < services.length ? chosen : 0;
 
   return (
     <section className="flex flex-wrap items-start gap-14 bg-white px-5 py-14 md:px-[clamp(20px,5vw,72px)] md:py-26">
