@@ -7,7 +7,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener"
       aria-label="Chat on WhatsApp"
-      className="fixed right-5 bottom-5 z-50 flex size-15 animate-ring items-center justify-center rounded-full bg-whatsapp"
+      className="fixed right-5 bottom-20 z-50 flex size-15 animate-ring items-center justify-center rounded-full bg-whatsapp"
     >
       <svg
         width="30"

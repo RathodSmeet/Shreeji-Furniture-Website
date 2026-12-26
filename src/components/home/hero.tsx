@@ -65,7 +65,7 @@ export function Hero() {
             />
           ))}
         </div>
-        <div className="flex flex-wrap gap-2.5 pr-16 md:pr-0">
+        <div className="relative flex flex-wrap gap-2.5 pr-16 md:pr-0">
           {slides.map((item, n) => (
             <button
               key={item.name}
@@ -80,10 +80,11 @@ export function Hero() {
               {item.name}
             </button>
           ))}
+          {/* Seen only by keyboard users: they need a way to stop the slides. */}
           <button
             type="button"
             onClick={() => setChoice(!playing)}
-            className="ml-auto min-h-11 cursor-pointer rounded-full border border-ground/40 px-[18px] text-sm font-bold"
+            className="pointer-events-none absolute top-0 right-0 min-h-11 rounded-full border border-ground/40 bg-teal px-[18px] text-sm font-bold opacity-0 focus-visible:pointer-events-auto focus-visible:opacity-100"
           >
             {playing ? "Pause slides" : "Play slides"}
           </button>
