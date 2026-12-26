@@ -5,16 +5,19 @@ import { Process } from "@/components/home/process";
 import { Reviews } from "@/components/home/reviews";
 import { Rooms } from "@/components/home/rooms";
 import { Services } from "@/components/home/services";
+import { getContent } from "@/sanity/content";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { rooms, services, reviews } = await getContent();
+
   return (
     <>
       <Hero />
       <Marquee />
-      <Rooms />
-      <Services />
+      <Rooms rooms={rooms} />
+      <Services services={services} />
       <Process />
-      <Reviews />
+      <Reviews reviews={reviews} />
       <Enquiry />
     </>
   );

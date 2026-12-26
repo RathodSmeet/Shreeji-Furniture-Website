@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: "Custom wooden furniture, made to order. Enquire on WhatsApp or email.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col antialiased">
