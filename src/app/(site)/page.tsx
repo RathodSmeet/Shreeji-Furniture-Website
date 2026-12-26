@@ -22,9 +22,9 @@ export default async function HomePage() {
       <Services services={services} />
       <Process />
       <About about={about} />
-      <Reviews reviews={reviews} />
-      <Faq faqs={faqs} />
       <Enquiry />
+      <Faq faqs={faqs} />
+      <Reviews reviews={reviews} />
     </>
   );
 }
