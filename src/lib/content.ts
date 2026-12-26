@@ -39,7 +39,30 @@ export const steps = [
   { title: "Build and fit", text: "We make it and fit it at your place." },
 ];
 
-/** Answers that are already true of the business. More can be added in the admin panel. */
+const photo = (path: string, alt: string) => ({ image: `/images/${path}.jpg`, alt });
+
+/**
+ * Demo gallery, shown until real jobs are published in the admin panel.
+ * These are design ideas, not work that was done, so each is marked as a sample.
+ */
+export const projects = [
+  { title: "TV unit with wall panels", sample: true, photos: [photo("rooms/tv-unit", "Wooden TV unit with a slatted wall panel")] },
+  { title: "Modular kitchen", sample: true, photos: [photo("rooms/kitchen", "Modular kitchen with cream shutters")] },
+  { title: "Bedroom with wardrobe", sample: true, photos: [photo("rooms/bedroom", "Wooden bed and full-height wardrobe")] },
+  {
+    title: "Living and dining",
+    sample: true,
+    photos: [photo("hero/living-room", "Living room with a wooden coffee table and wall panels"), photo("hero/dining", "Wooden dining table with chairs")],
+  },
+  {
+    title: "Study corner",
+    sample: true,
+    photos: [photo("rooms/study", "Wooden study desk and bookcase"), photo("hero/office", "Office with a wooden desk and shelves")],
+  },
+  { title: "Main door", sample: true, photos: [photo("rooms/doors", "Solid wooden door")] },
+];
+
+/** Shown until questions are published in the admin panel, which then replaces this list. */
 export const faqs = [
   { question: "Where do you work?", answer: "We are based in Upleta, Gujarat, and work on site at your home or workplace." },
   { question: "Do you have a shop or showroom?", answer: "No. All our work is done on site." },
