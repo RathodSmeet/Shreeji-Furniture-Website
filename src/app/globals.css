@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Design tokens, taken from the design canvas. */
+@theme {
+  --color-teal: #0f3b33;
+  --color-teal-light: #1c5247;
+  --color-marigold: #f2a51a;
+  --color-ground: #f5f6f2;
+  --color-ink: #14201c;
+  --color-muted: #4a5a54;
+  --color-terracotta: #b4472b;
+  --color-whatsapp: #0b6b4f;
+  --color-mint: #e4ece8;
+  --color-cream: #efe9e1;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", "Noto Sans Gujarati", ui-sans-serif, system-ui, sans-serif;
+  --font-gujarati: "Noto Sans Gujarati", sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.05;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
