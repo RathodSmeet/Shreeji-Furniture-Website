@@ -7,7 +7,7 @@ import { site, whatsappLink } from "@/lib/site";
 // Public by design: a Web3Forms access key can only send mail to its own inbox.
 const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
-const needs = ["Bed or wardrobe", "Modular kitchen", "TV unit or storage", "Sofa", "Doors", "Home temple", "Repair or remodeling"];
+const needs = ["Full home furniture", "Bed or wardrobe", "Modular kitchen", "TV unit or storage", "Sofa", "Doors", "Home temple", "Repair or remodeling"];
 
 const field = "w-full min-h-12 rounded-[14px] border-2 border-[#7c8d86] bg-white px-4 font-normal";
 
@@ -16,7 +16,7 @@ type Status = "idle" | "sending" | "sent" | "opened" | "failed";
 const notes: Record<Status, string> = {
   idle: "",
   sending: "Sending your message…",
-  sent: "Thank you. Your message has been sent to the shop.",
+  sent: "Thank you. Your message has been sent to us.",
   opened: "WhatsApp is opening with your message. Press send there.",
   failed: `Your message could not be sent. Please WhatsApp or call ${site.phoneDisplay}.`,
 };

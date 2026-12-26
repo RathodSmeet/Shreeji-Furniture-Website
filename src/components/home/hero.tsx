@@ -45,7 +45,7 @@ export function Hero() {
             Start an enquiry
           </a>
           <a href="#rooms" className="rounded-full border-2 border-ground px-7 py-3.5 font-bold transition-transform hover:-translate-y-0.5">
-            See our work
+            See design ideas
           </a>
         </div>
       </div>

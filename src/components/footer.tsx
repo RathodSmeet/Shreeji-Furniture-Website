@@ -1,8 +1,6 @@
 import { site } from "@/lib/site";
 
 export function Footer() {
-  const hasVisit = site.address || site.openingHours;
-
   return (
     <footer className="bg-teal px-5 pt-14 pb-28 text-ground md:px-[clamp(20px,5vw,72px)]">
       <div className="flex flex-wrap justify-between gap-8">
@@ -23,13 +21,10 @@ export function Footer() {
           </a>
         </div>
 
-        {hasVisit && (
-          <div className="flex flex-col gap-1">
-            <h2 className="font-sans text-base leading-relaxed font-bold">Visit</h2>
-            {site.address && <p>{site.address}</p>}
-            {site.openingHours && <p>{site.openingHours}</p>}
-          </div>
-        )}
+        <div className="flex max-w-[240px] flex-col gap-1">
+          <h2 className="font-sans text-base leading-relaxed font-bold">On-site service</h2>
+          <p>{site.serviceNote}</p>
+        </div>
 
         <div className="flex flex-col gap-1">
           <h2 className="font-sans text-base leading-relaxed font-bold">Follow</h2>

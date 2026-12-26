@@ -7,7 +7,7 @@ export const slides = [
 ];
 
 export const categories = [
-  "Bedroom", "Kitchen", "Living room", "Doors", "TV unit", "Sofa", "Storage", "Study", "Temple",
+  "Bedroom", "Kitchen", "Living room", "Doors", "TV unit", "Sofa", "Storage", "Study", "Temple", "Full home",
 ];
 
 /** `size` sets how many grid cells a tile covers from tablet width up. */
@@ -17,13 +17,14 @@ export const rooms = [
   { name: "Temple", line: "Home mandirs", image: "/images/rooms/temple.jpg", alt: "White carved home temple", size: "md:row-span-2" },
   { name: "Living room", line: "Complete seating", image: "/images/rooms/living-room.jpg", alt: "Grey living room", size: "" },
   { name: "TV unit", line: "Wall panels and drawers", image: "/images/rooms/tv-unit.jpg", alt: "Wooden TV wall unit", size: "md:col-span-2" },
-  { name: "Doors", line: "Main and room doors", image: "/images/rooms/doors.jpg", alt: "Wooden doors and panelling", size: "" },
+  { name: "Doors", line: "Main and room doors", image: "/images/rooms/doors.jpg", alt: "Panelled wooden main door", size: "" },
   { name: "Sofa", line: "Made to your size", image: "/images/rooms/sofa.jpg", alt: "Brown sofa with cushions", size: "" },
   { name: "Storage", line: "Shelves and racks", image: "/images/rooms/storage.jpg", alt: "Tall wooden shelves", size: "" },
   { name: "Study", line: "Desks and bookcases", image: "/images/rooms/study.jpg", alt: "Study table with chair", size: "max-md:col-span-2 md:col-span-3" },
 ];
 
 export const services = [
+  { name: "Full home furniture", line: "Furniture for every room, planned and made together.", image: "/images/hero/living-room.jpg" },
   { name: "Custom furniture", line: "Built to your measurements and design.", image: "/images/workshop.jpg" },
   { name: "Modular kitchen", line: "Cabinets, shutters and storage for your kitchen.", image: "/images/rooms/kitchen.jpg" },
   { name: "Furniture remodeling", line: "New life for furniture you already own.", image: "/images/rooms/sofa.jpg" },

@@ -17,8 +17,6 @@ const cards = [
 ];
 
 export default function ContactPage() {
-  const visit = [site.address, site.openingHours].filter(Boolean);
-
   return (
     <>
       <section className="flex flex-col gap-7 bg-teal px-5 py-14 text-ground md:px-[clamp(20px,5vw,72px)] md:py-24">
@@ -53,16 +51,12 @@ export default function ContactPage() {
       <section className="flex flex-wrap items-start gap-12 px-5 py-14 md:px-[clamp(20px,5vw,72px)] md:py-24">
         <ContactForm />
         <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5">
-          {visit.length > 0 && (
-            <div className="flex flex-col gap-1.5 rounded-[28px] bg-white p-7">
-              <h2 className="text-[28px]">Visit the shop</h2>
-              {visit.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </div>
-          )}
+          <div className="flex flex-col gap-1.5 rounded-[28px] bg-white p-7">
+            <h2 className="text-[28px]">We come to you</h2>
+            <p>{site.serviceNote} Send us a message to arrange a visit for measurements.</p>
+          </div>
           <div className="relative h-[280px] overflow-hidden rounded-[28px] md:h-[420px]">
-            <Image src="/images/workshop.jpg" alt="Wood being shaped by hand" fill sizes="(min-width: 990px) 40vw, 100vw" className="object-cover" />
+            <Image src="/images/workshop.jpg" alt="Hand plane and wood shavings on a workbench" fill sizes="(min-width: 990px) 40vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>

@@ -5,14 +5,14 @@ export const site = {
   phoneDisplay: "+91 99792 86968",
   phone: "+919979286968",
   email: "tanknaimish86@gmail.com",
-  address: "",
-  openingHours: "",
+  // There is no shop: all work is done on site.
+  serviceNote: "We work on site, at your home or workplace.",
   instagram: "https://www.instagram.com/shreejifurniture13",
   facebook: "https://www.facebook.com/share/1KRhM1DAjJ/",
 };
 
 export const navLinks = [
-  { label: "Our work", href: "/#rooms" },
+  { label: "Design ideas", href: "/#rooms" },
   { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
 ];

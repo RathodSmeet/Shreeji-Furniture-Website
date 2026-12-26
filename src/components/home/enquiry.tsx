@@ -5,7 +5,8 @@ import { useState } from "react";
 import { site, whatsappLink } from "@/lib/site";
 
 const items = [
-  ["Bed", "a bed"], ["Wardrobe", "a wardrobe"], ["Kitchen", "a modular kitchen"], ["TV unit", "a TV unit"],
+  ["Full home", "full home furniture"], ["Bed", "a bed"],
+  ["Wardrobe", "a wardrobe"], ["Kitchen", "a modular kitchen"], ["TV unit", "a TV unit"],
   ["Sofa", "a sofa"], ["Doors", "wooden doors"], ["Temple", "a home temple"], ["Study table", "a study table"],
   ["Repair work", "furniture repair"],
 ];

@@ -53,7 +53,7 @@ export default async function ServicesPage() {
       {others.length > 0 && (
         <section className="flex flex-col gap-7 bg-white px-5 py-14 md:px-[clamp(20px,5vw,72px)] md:py-24">
           <h2 className="text-[clamp(32px,4vw,52px)]">Other services</h2>
-          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-[18px]">
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] gap-[18px]">
             {others.map((service) => (
               <li key={service.name}>
                 <a
