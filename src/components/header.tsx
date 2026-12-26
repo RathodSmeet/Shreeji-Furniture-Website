@@ -3,16 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
+import { FaPhone } from "react-icons/fa6";
 
 import { navLinks, site, whatsappLink } from "@/lib/site";
 
-export function Header() {
+export function Header({ hasWork }: { hasWork: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
   const links = (className: string) =>
-    navLinks.map((link) => (
+    (hasWork ? [{ label: "Our work", href: "/#work" }, ...navLinks] : navLinks).map((link) => (
       <li key={link.href}>
         <Link
           href={link.href}
@@ -49,12 +50,15 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <a
-            href={whatsappLink()}
+            href={whatsappLink(site.greeting)}
             target="_blank"
             rel="noopener"
-            className="hidden rounded-full bg-marigold px-[22px] py-[11px] font-bold whitespace-nowrap text-ink transition-transform hover:-translate-y-0.5 min-[420px]:block"
+            className="hidden rounded-full bg-marigold px-[22px] py-[11px] font-bold whitespace-nowrap text-ink transition-transform hover:-translate-y-0.5 min-[520px]:block"
           >
             WhatsApp us
+          </a>
+          <a href={`tel:${site.phone}`} aria-label="Call us" className="flex size-11 items-center justify-center rounded-full bg-teal-light md:hidden">
+            <FaPhone aria-hidden />
           </a>
           <button
             ref={toggle}

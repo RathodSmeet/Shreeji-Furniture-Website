@@ -5,7 +5,9 @@ import { ReviewForm } from "./review-form";
 export function Reviews({ reviews }: { reviews: Review[] }) {
   return (
     <section id="reviews" className="flex flex-col gap-9 bg-white px-5 py-14 md:px-[clamp(20px,5vw,72px)] md:py-26">
-      <h2 className="text-[clamp(34px,4.4vw,60px)]">What our clients say</h2>
+      <h2 className="text-[clamp(34px,4.4vw,60px)]">
+        {reviews.length > 0 ? "What our clients say" : "Worked with us?"}
+      </h2>
       {reviews.length > 0 && (
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-[18px]">
           {reviews.map((review) => (

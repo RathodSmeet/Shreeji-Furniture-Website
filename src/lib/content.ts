@@ -39,5 +39,12 @@ export const steps = [
   { title: "Build and fit", text: "We make it and fit it at your place." },
 ];
 
+/** Answers that are already true of the business. More can be added in the admin panel. */
+export const faqs = [
+  { question: "Where do you work?", answer: "We are based in Upleta, Gujarat, and work on site at your home or workplace." },
+  { question: "Do you have a shop or showroom?", answer: "No. All our work is done on site." },
+  { question: "How do I get a price?", answer: "Send us a message about the room. We measure your space and share a design and estimate for you to approve." },
+];
+
 export type Review = { name: string; town?: string; rating: number; text: string };
 

@@ -23,7 +23,7 @@ export function ReviewForm() {
       <div className="flex min-w-0 flex-[1_1_280px] flex-col gap-3">
         <h3 className="text-[32px]">Write a review</h3>
         <p>
-          Worked with us? Tell others how it went. Your review opens in WhatsApp, and we check it before it
+          Tell others how it went. Your review opens in WhatsApp, and we check it before it
           appears on the site.
         </p>
       </div>

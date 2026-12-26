@@ -6,7 +6,9 @@ export const site = {
   phone: "+919979286968",
   email: "tanknaimish86@gmail.com",
   // There is no shop: all work is done on site.
-  serviceNote: "We work on site, at your home or workplace.",
+  location: "Upleta, Gujarat",
+  serviceNote: "Based in Upleta, Gujarat. We work on site, at your home or workplace.",
+  greeting: "Hello Shreeji Furniture, I have just visited your website and I am interested in making furniture.",
   instagram: "https://www.instagram.com/shreejifurniture13",
   facebook: "https://www.facebook.com/share/1KRhM1DAjJ/",
 };

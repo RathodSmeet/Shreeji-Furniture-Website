@@ -1,4 +1,8 @@
+import { FaEnvelope, FaFacebook, FaInstagram, FaPhone } from "react-icons/fa6";
+
 import { site } from "@/lib/site";
+
+const link = "flex min-h-8 items-center gap-2.5";
 
 export function Footer() {
   return (
@@ -13,11 +17,13 @@ export function Footer() {
 
         <div className="flex flex-col gap-1">
           <h2 className="font-sans text-base leading-relaxed font-bold">Contact</h2>
-          <a className="underline" href={`tel:${site.phone}`}>
-            {site.phoneDisplay}
+          <a className={link} href={`tel:${site.phone}`}>
+            <FaPhone aria-hidden className="shrink-0 text-marigold" />
+            <span className="underline">{site.phoneDisplay}</span>
           </a>
-          <a className="break-all underline" href={`mailto:${site.email}`}>
-            {site.email}
+          <a className={link} href={`mailto:${site.email}`}>
+            <FaEnvelope aria-hidden className="shrink-0 text-marigold" />
+            <span className="break-all underline">{site.email}</span>
           </a>
         </div>
 
@@ -28,11 +34,13 @@ export function Footer() {
 
         <div className="flex flex-col gap-1">
           <h2 className="font-sans text-base leading-relaxed font-bold">Follow</h2>
-          <a className="underline" href={site.instagram} target="_blank" rel="noopener">
-            Instagram
+          <a className={link} href={site.instagram} target="_blank" rel="noopener">
+            <FaInstagram aria-hidden className="shrink-0 text-marigold" />
+            <span className="underline">Instagram</span>
           </a>
-          <a className="underline" href={site.facebook} target="_blank" rel="noopener">
-            Facebook
+          <a className={link} href={site.facebook} target="_blank" rel="noopener">
+            <FaFacebook aria-hidden className="shrink-0 text-marigold" />
+            <span className="underline">Facebook</span>
           </a>
         </div>
       </div>

@@ -6,15 +6,19 @@ import "@fontsource/noto-sans-gujarati/600.css";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { site } from "@/lib/site";
+import { getContent } from "@/sanity/content";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Shreeji Furniture", template: "%s | Shreeji Furniture" },
-  description: "Custom wooden furniture, made to order. Enquire on WhatsApp or email.",
+  description: `Custom wooden furniture, made to order in ${site.location}. Enquire on WhatsApp or email.`,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { projects } = await getContent();
+
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col antialiased">
@@ -24,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Header />
+        <Header hasWork={projects.length > 0} />
         <main id="main" tabIndex={-1} className="flex flex-1 flex-col">
           {children}
         </main>

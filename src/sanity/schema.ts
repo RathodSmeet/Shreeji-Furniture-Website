@@ -10,6 +10,20 @@ const order = defineField({
 
 const photo = defineField({ name: "photo", type: "image", validation: (rule) => rule.required() });
 
+const photos = (name: string, title: string, description: string) =>
+  defineField({
+    name,
+    title,
+    type: "array",
+    description,
+    of: [
+      {
+        type: "image",
+        fields: [defineField({ name: "alt", title: "Photo description", type: "string" })],
+      },
+    ],
+  });
+
 const room = defineType({
   name: "room",
   title: "Room photo",
@@ -19,6 +33,7 @@ const room = defineType({
     defineField({ name: "line", title: "Short line", type: "string" }),
     photo,
     defineField({ name: "alt", title: "Photo description", type: "string", description: "Read aloud to people who cannot see the photo.", validation: (rule) => rule.required() }),
+    photos("more", "More photos", "Optional. Visitors can look through these before sending a message."),
     order,
   ],
   preview: { select: { title: "name", subtitle: "line", media: "photo" } },
@@ -58,4 +73,43 @@ const review = defineType({
   preview: { select: { title: "name", subtitle: "text" } },
 });
 
-export const schemaTypes = [room, service, review];
+const project = defineType({
+  name: "project",
+  title: "Our work (finished jobs)",
+  type: "document",
+  description: "Add only furniture you have made, with the client's permission. Leave out faces and addresses.",
+  fields: [
+    defineField({ name: "title", type: "string", validation: (rule) => rule.required().max(60) }),
+    defineField({ name: "place", title: "Town or area", type: "string", validation: (rule) => rule.max(60) }),
+    photos("photos", "Photos", "The first photo is the cover."),
+    order,
+  ],
+  preview: { select: { title: "title", subtitle: "place", media: "photos.0" } },
+});
+
+const faq = defineType({
+  name: "faq",
+  title: "Common question",
+  type: "document",
+  fields: [
+    defineField({ name: "question", type: "string", validation: (rule) => rule.required() }),
+    defineField({ name: "answer", type: "text", rows: 4, validation: (rule) => rule.required() }),
+    order,
+  ],
+  preview: { select: { title: "question", subtitle: "answer" } },
+});
+
+const about = defineType({
+  name: "about",
+  title: "About us",
+  type: "document",
+  description: "Publish one of these to show an About section on the home page.",
+  fields: [
+    defineField({ name: "title", title: "Heading", type: "string", validation: (rule) => rule.required() }),
+    defineField({ name: "text", type: "text", rows: 6, validation: (rule) => rule.required() }),
+    defineField({ name: "photo", type: "image" }),
+  ],
+  preview: { select: { title: "title", subtitle: "text", media: "photo" } },
+});
+
+export const schemaTypes = [room, service, project, faq, about, review];

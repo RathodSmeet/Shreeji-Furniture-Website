@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { slides } from "@/lib/content";
+import { site } from "@/lib/site";
 
 const motionQuery = "(prefers-reduced-motion: reduce)";
 
@@ -32,7 +33,7 @@ export function Hero() {
   return (
     <section className="flex flex-wrap items-center gap-12 bg-teal px-5 pt-6 pb-12 text-ground md:px-[clamp(20px,5vw,72px)] md:pt-14 md:pb-22">
       <div className="flex min-w-0 flex-[1_1_420px] animate-rise flex-col items-start gap-6">
-        <p className="font-bold text-marigold">All types of wooden furniture, made to order</p>
+        <p className="font-bold text-marigold">All types of wooden furniture, made to order in {site.location}</p>
         <h1 className="text-[clamp(44px,6.4vw,94px)] leading-[0.98] tracking-[-0.02em]">
           Furniture made to fit your space.
         </h1>
@@ -64,7 +65,7 @@ export function Hero() {
             />
           ))}
         </div>
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-2.5 pr-16 md:pr-0">
           {slides.map((item, n) => (
             <button
               key={item.name}

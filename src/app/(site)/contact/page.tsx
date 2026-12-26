@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Fragment } from "react";
+import { FaEnvelope, FaPhone, FaWhatsapp } from "react-icons/fa6";
 
 import { ContactForm } from "@/components/contact/contact-form";
 import { site, whatsappLink } from "@/lib/site";
@@ -11,9 +12,9 @@ export const metadata: Metadata = {
 };
 
 const cards = [
-  { label: "WhatsApp", value: site.phoneDisplay, href: whatsappLink(), style: "bg-whatsapp text-white", external: true },
-  { label: "Call", value: site.phoneDisplay, href: `tel:${site.phone}`, style: "bg-marigold text-ink" },
-  { label: "Email", value: site.email, href: `mailto:${site.email}`, style: "bg-ground text-ink", size: "text-[clamp(20px,5.6vw,28px)] lg:text-2xl" },
+  { label: "WhatsApp", Icon: FaWhatsapp, value: site.phoneDisplay, href: whatsappLink(site.greeting), style: "bg-whatsapp text-white", external: true },
+  { label: "Call", Icon: FaPhone, value: site.phoneDisplay, href: `tel:${site.phone}`, style: "bg-marigold text-ink" },
+  { label: "Email", Icon: FaEnvelope, value: site.email, href: `mailto:${site.email}`, style: "bg-ground text-ink", size: "text-[clamp(20px,5.6vw,28px)] lg:text-2xl" },
 ];
 
 export default function ContactPage() {
@@ -30,7 +31,10 @@ export default function ContactPage() {
                 {...(card.external ? { target: "_blank", rel: "noopener" } : {})}
                 className={`flex h-full flex-col gap-2.5 rounded-[28px] p-[30px] ${card.style}`}
               >
-                <span className="font-bold">{card.label}</span>
+                <span className="flex items-center gap-2.5 font-bold">
+                  <card.Icon aria-hidden className="size-5" />
+                  {card.label}
+                </span>
                 <span className={`font-display leading-tight font-extrabold wrap-anywhere ${card.size ?? "text-[28px]"}`}>
                   {card.value.split("@").map((part, n) => (
                     <Fragment key={part}>
