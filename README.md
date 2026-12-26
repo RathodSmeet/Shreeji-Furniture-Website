@@ -2,7 +2,7 @@
 
 Website for Shreeji Furniture: custom wooden furniture services, WhatsApp and email enquiries, and reviews that an admin approves before they appear. Nothing is sold online.
 
-Built with Next.js, TypeScript and Tailwind CSS. The admin panel is Sanity Studio at `/studio`. Web3Forms (contact form) is added in a later step.
+Built with Next.js, TypeScript and Tailwind CSS. The admin panel is Sanity Studio at `/studio`. The contact form emails through Web3Forms when `NEXT_PUBLIC_WEB3FORMS_KEY` is set in `.env.local`, and opens WhatsApp when it is not.
 
 ## Run it
 
