@@ -17,7 +17,7 @@ npm run build
 
 ## Build order
 
-1. Setup (this step)
+1. Setup
 2. Header, footer and WhatsApp button
 3. Home, services and contact pages
 4. Sanity admin panel

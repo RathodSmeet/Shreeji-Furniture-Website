@@ -1,0 +1,23 @@
+/** Business details used across the site. An empty value hides that line. */
+export const site = {
+  name: "Shreeji Furniture",
+  gujaratiName: "શ્રીજી ફર્નિચર",
+  phoneDisplay: "+91 99792 86968",
+  phone: "+919979286968",
+  email: "tanknaimish86@gmail.com",
+  address: "",
+  openingHours: "",
+  instagram: "https://www.instagram.com/shreejifurniture13",
+  facebook: "https://www.facebook.com/share/1KRhM1DAjJ/",
+};
+
+export const navLinks = [
+  { label: "Our work", href: "/#rooms" },
+  { label: "Services", href: "/services" },
+  { label: "Contact", href: "/contact" },
+];
+
+export function whatsappLink(message?: string) {
+  const base = `https://wa.me/${site.phone.replace("+", "")}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
